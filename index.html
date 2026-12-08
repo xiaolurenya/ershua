@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二刷 · 错题回炉工作台</title>
+<meta name="description" content="二刷是一个本地错题本：记录错题、按遗忘节奏安排回炉、抽题测练、专注计时，配套小学到初中的分级学习资料。纯前端、离线可用、数据只存在自己浏览器。">
+<style>
+:root{--paper:#FAF6F0;--surface:#fff;--ink:#2A2E36;--ink2:#4F5661;--muted:#8D8779;--line:#EBE3D6;--brand:#C0502C;--brand2:#96401F;--soft:#FBEBE3;--teal:#2F6F6A;--tealsoft:#E7F0EE;}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:9;background:rgba(250,246,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff4ec;display:grid;place-items:center;font-size:17px;font-weight:600}
+.brand b{font-size:18px;letter-spacing:.14em}.brand em{display:block;font-size:7.5px;letter-spacing:.2em;color:var(--muted);font-style:normal}
+.nav{display:flex;gap:18px;font-size:13.5px;color:var(--ink2)}
+@media(max-width:640px){.nav{display:none}}
+.hero{padding:56px 0 34px}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--brand);text-transform:uppercase}
+h1{font-size:40px;line-height:1.25;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{font-size:16px;color:var(--ink2);max-width:620px}
+.cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:11px;font-size:14px;font-weight:500;border:1px solid transparent;cursor:pointer}
+.btn-dark{background:var(--brand);color:#fff7f1;box-shadow:0 8px 20px rgba(192,80,44,.22)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink2)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--brand2)}
+section{padding:26px 0}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:820px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:0;font-size:13px;color:var(--muted);line-height:1.8}
+.feat{display:flex;flex-direction:column;gap:4px}
+.ico{width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin-bottom:6px;font-size:15px}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line);display:block;box-shadow:0 10px 30px rgba(70,55,40,.07)}
+.shots{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+@media(max-width:820px){.shots{grid-template-columns:1fr}}
+pre{background:#20262c;color:#e8e4d9;border-radius:12px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.8}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.price{grid-template-columns:1fr}}
+.pbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.pbox.hot{border-color:#EBC9B6;background:linear-gradient(180deg,#FFF8F3,#fff)}
+.pbox .big{font-size:30px;font-weight:600;letter-spacing:-.01em}
+.pbox .big small{font-size:13px;color:var(--muted);font-weight:400}
+.pbox ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--ink2);line-height:2}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;font-size:12.5px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qq{color:var(--brand2);font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><span class="mark">二</span><span><b>二刷</b><em>SECOND PASS</em></span></a>
+  <nav class="nav"><a href="#feat">功能</a><a href="#shots">截图</a><a href="#deploy">部署</a><a href="#price">授权</a><a href="#contact">联系</a></nav>
+</div></header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <p class="kicker">本地错题本 · 离线可用</p>
+    <h1>把做错的题，<br>再过一遍。</h1>
+    <p class="lead">二刷是一个装在自己设备上的错题工作台：记录错题、按遗忘节奏安排回炉、抽题测练、专注计时，还给小学到初中配了按教材版本分好的学习资料。纯前端、不联网、数据只存在你自己的浏览器里。</p>
+    <div class="cta">
+      <a class="btn btn-dark" href="#deploy">Docker 一键运行</a>
+      <a class="btn btn-ghost" href="#price">查看授权</a>
+    </div>
+    <div class="tags"><span class="tag">无需注册</span><span class="tag">断网可用</span><span class="tag">数据不上传</span><span class="tag">支持图片 / 手写录题</span><span class="tag">9 个学科</span></div>
+  </div>
+
+  <section id="feat">
+    <h2>它解决什么问题</h2>
+    <p class="sub">错题本最怕两点：整理太麻烦、复习没节奏。二刷把这两件事压到最短路径。</p>
+    <div class="grid3">
+      <div class="card feat"><div class="ico">✎</div><h3>录题不用打字</h3><p>拍照、截图粘贴、手写板都行，题目和解答各放 3 张图；文字可以留空，数学公式不必硬敲。</p></div>
+      <div class="card feat"><div class="ico">↻</div><h3>自动排回炉</h3><p>还不会 → 明天，有点模糊 → 两天后，掌握了 → 1/3/7/14/30 天；连续三次掌握进「已掌握」。</p></div>
+      <div class="card feat"><div class="ico">◎</div><h3>抽题测练</h3><p>从自己的错题里按范围、学科、题量抽一轮，不重复出题，练完直接更新复习安排。</p></div>
+      <div class="card feat"><div class="ico">▤</div><h3>九科 + 分级资料</h3><p>语数英物化生史地道法；资料按人教版 / 浙教版 / 苏教版分开，小学到初中都能对上。</p></div>
+      <div class="card feat"><div class="ico">◔</div><h3>专注计时</h3><p>1–120 分钟，可暂停，切页刷新不丢；只有完整走完的一轮才计入专注记录。</p></div>
+      <div class="card feat"><div class="ico">⤓</div><h3>数据自己拿着</h3><p>完整备份（含图片）一键导出 / 导入，也能导 CSV；删题先进回收站。</p></div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <h2>界面</h2>
+    <p class="sub">左侧栏目 + 右侧内容，日光与夜读两套主题。</p>
+    <div class="shots">
+      <img class="shot" src="screenshots/01-home.png" alt="学习概览">
+      <div>
+        <img class="shot" src="screenshots/02-editor.png" alt="录题弹窗" style="margin-bottom:14px">
+        <img class="shot" src="screenshots/03-library.png" alt="学习资料">
+      </div>
+    </div>
+  </section>
+
+  <section id="deploy">
+    <h2>怎么跑起来</h2>
+    <p class="sub">镜像里就是一个静态站点，没有数据库、没有外网依赖。</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Docker（推荐）</h3>
+        <pre><code>docker pull xiaoluya/ershua:latest
+docker run -d --name ershua \
+  -p 19882:80 --restart unless-stopped \
+  xiaoluya/ershua:latest</code></pre>
+        <p class="note">然后打开 http://设备IP:19882 即可。</p>
+      </div>
+      <div class="card">
+        <h3>自己的 NAS / 电脑</h3>
+        <pre><code># 任何静态服务器都行
+python3 -m http.server 19882</code></pre>
+        <p class="note">数据存在浏览器 localStorage 里，换浏览器或清缓存前记得导出备份。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <h2>授权</h2>
+    <p class="sub">先试用再决定，一次买断，没有订阅。</p>
+    <div class="price">
+      <div class="pbox"><div class="big">5 天<small> 免费试用</small></div><ul><li>全部功能开放</li><li>数据留在本机</li><li>到期后可导出全部数据</li></ul></div>
+      <div class="pbox hot"><div class="big">¥19.9<small> 永久授权</small></div><ul><li>一次付费，永久使用</li><li>激活码与设备绑定</li><li>含后续小版本更新</li></ul><p class="note">激活码由作者生成，购买后凭「设备码」获取。</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>联系作者</h2>
+    <div class="card"><p>作者：小路人　QQ：<span class="qq">435675554</span></p><p class="note">遇到问题、要激活码、想提需求，都可以直接加 QQ。</p></div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><span>二刷 · 错题回炉工作台</span><span>作者：小路人 · QQ 435675554</span></div></footer>
+</body>
+</html>
